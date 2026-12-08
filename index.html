@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search</title>
+<style>
+  body{margin:0;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  #top{margin-top:18vh;text-align:center;width:100%}
+  body.has-results #top{margin-top:20px}
+  h1{font-size:64px;margin:0 0 24px;font-weight:400;letter-spacing:-2px}
+  body.has-results h1{display:none}
+  form{display:flex;justify-content:center}
+  input{width:min(560px,80vw);padding:14px 20px;font-size:16px;border:1px solid #dfe1e5;border-radius:24px;outline:none}
+  input:hover,input:focus{box-shadow:0 1px 6px rgba(32,33,36,.28);border-color:transparent}
+  #results{width:min(900px,95vw);margin-top:20px}
+</style>
+</head>
+<body>
+<div id="top">
+  <h1><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></h1>
+  <form id="f"><input id="q" name="q" placeholder="Search Google" autofocus autocomplete="off"></form>
+</div>
+<div id="results"><div class="gcse-searchresults-only"></div></div>
+<script>
+  // Paste your Programmable Search Engine ID here (see README). Leave empty to fall back to opening google.com.
+  const CX = "";
+
+  const f = document.getElementById("f"), q = document.getElementById("q");
+  if (CX) {
+    const s = document.createElement("script");
+    s.src = "https://cse.google.com/cse.js?cx=" + CX;
+    document.head.appendChild(s);
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      document.body.classList.add("has-results");
+      const el = google.search.cse.element.getElement("searchresults-only0");
+      el.execute(q.value);
+    });
+  } else {
+    f.action = "https://www.google.com/search";
+    f.target = "_blank";
+  }
+</script>
+</body>
+</html>
