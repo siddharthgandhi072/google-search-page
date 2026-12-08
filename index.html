@@ -23,23 +23,33 @@
 </div>
 <div id="results"><div class="gcse-searchresults-only"></div></div>
 <script>
-  // Paste your Programmable Search Engine ID here (see README). Leave empty to fall back to opening google.com.
-  const CX = "";
-
+  // Search engine ID is saved in this browser after you enter it once.
+  let CX = localStorage.getItem("cx") || "";
   const f = document.getElementById("f"), q = document.getElementById("q");
-  if (CX) {
+
+  function setup() {
+    q.placeholder = "Paste your Search engine ID, then press Enter";
+    document.getElementById("results").innerHTML =
+      '<p style="text-align:center;color:#555">One-time setup: create a free engine at ' +
+      '<a href="https://programmablesearchengine.google.com/controlpanel/create" target="_blank">programmablesearchengine.google.com</a>, ' +
+      'turn on <b>Search the entire web</b>, and copy its <b>Search engine ID</b>.</p>';
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      if (q.value.trim()) { localStorage.setItem("cx", q.value.trim()); location.reload(); }
+    });
+  }
+
+  if (!CX) setup();
+  else {
+    window.__gcse = { parsetags: "onload", callback: () => {} };
     const s = document.createElement("script");
-    s.src = "https://cse.google.com/cse.js?cx=" + CX;
+    s.src = "https://cse.google.com/cse.js?cx=" + encodeURIComponent(CX);
     document.head.appendChild(s);
     f.addEventListener("submit", e => {
       e.preventDefault();
       document.body.classList.add("has-results");
-      const el = google.search.cse.element.getElement("searchresults-only0");
-      el.execute(q.value);
+      google.search.cse.element.getElement("searchresults-only0").execute(q.value);
     });
-  } else {
-    f.action = "https://www.google.com/search";
-    f.target = "_blank";
   }
 </script>
 </body>
